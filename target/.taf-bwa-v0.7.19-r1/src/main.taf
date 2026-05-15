@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/bwa:0.7.19-r1>
+bwa ::*ARGV*::

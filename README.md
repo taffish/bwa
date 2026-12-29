@@ -1,33 +1,33 @@
-# taf-bwa
+# BWA
 
-TAFFISH wrapper for [BWA](https://github.com/lh3/bwa), the classic
-Burrows-Wheeler Aligner for mapping DNA sequencing reads to large reference
-genomes.
+BWA maps DNA sequencing reads to a reference genome and reports the alignments in SAM format.
 
-This repository packages upstream BWA 0.7.19 as a TAFFISH tool app. It builds
-the official `v0.7.19` source release in a Debian 12 container image and
-exposes the upstream `bwa` executable through the versioned `taf-bwa` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bwa` · `0.7.19-r1` · [Upstream](http://bio-bwa.sourceforge.net/) · [TAFFISH Hub](https://taffish.github.io/en/apps/bwa/0.7.19-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install bwa
-```
-
-Install the exact release:
-
-```sh
 taf install bwa 0.7.19-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Start with `reference.fa` in a writable directory. Keep any existing index files separate.
 
 ```sh
-taf install --from .
+taf-bwa-v0.7.19-r1 bwa index reference.fa
 ```
+
+Look beside `reference.fa` for the new BWA FM-index files. This step does not align reads.
 
 ## Usage
 
@@ -103,7 +103,61 @@ taf-bwa bwa mem -t 8 reference.fa reads_R1.fq reads_R2.fq > paired.sam
 taf-bwa bwa mem -R '@RG\tID:sample1\tSM:sample1' reference.fa reads.fq > aligned.sam
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-bwa-v0.7.19-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bwa/0.7.19-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+BWA uses a reference FASTA and its FM-index for alignment. The single-end and paired-end examples read FASTQ, including gzip-compressed reads, and send SAM alignments to standard output.
+
+## Technical Details
+
+Release: [v0.7.19-r1](https://github.com/taffish/bwa/tree/v0.7.19-r1) · [Package manifest](https://github.com/taffish/bwa/blob/9346cf403c1aa3a6b4070243eaaf765690835479/taffish.toml) · Image: `ghcr.io/taffish/bwa:0.7.19-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [BWA](https://github.com/lh3/bwa), the classic
+Burrows-Wheeler Aligner for mapping DNA sequencing reads to large reference
+genomes.
+
+This repository packages upstream BWA 0.7.19 as a TAFFISH tool app. It builds
+the official `v0.7.19` source release in a Debian 12 container image and
+exposes the upstream `bwa` executable through the versioned `taf-bwa` command.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install bwa
+```
+
+Install the exact release:
+
+```sh
+taf install bwa 0.7.19-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: bwa
@@ -113,7 +167,10 @@ kind: tool
 image: ghcr.io/taffish/bwa:0.7.19-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the upstream `v0.7.19` source archive from GitHub,
@@ -178,7 +235,32 @@ During TAFFISH Hub indexing, this smoke metadata verifies that the published
 image exposes the BWA executable, reports the pinned upstream version, includes
 the expected command surface, and can run a minimal local alignment workflow.
 
-## Upstream
+</details>
+
+<details>
+<summary>Maintainer Notes</summary>
+
+Useful checks before publishing:
+
+```sh
+taf check
+taf compile -- bwa mem reference.fa reads.fq
+taf publish --release --dry-run
+docker build -t ghcr.io/taffish/bwa:0.7.19-r1 -f docker/Dockerfile .
+docker build --platform linux/amd64 -t ghcr.io/taffish/bwa:0.7.19-r1-amd64-test -f docker/Dockerfile .
+docker run --rm ghcr.io/taffish/bwa:0.7.19-r1 bwa
+docker run --rm ghcr.io/taffish/bwa:0.7.19-r1 bwa mem
+```
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0.
+
+### Upstream
 
 - Project: BWA
 - Homepage: <http://bio-bwa.sourceforge.net/>
@@ -193,20 +275,12 @@ the expected command surface, and can run a minimal local alignment workflow.
   PMID:20080505
 - BWA-MEM citation: Li 2013, arXiv:1303.3997
 
-## Maintainer Notes
-
-Useful checks before publishing:
-
-```sh
-taf check
-taf compile -- bwa mem reference.fa reads.fq
-taf publish --release --dry-run
-docker build -t ghcr.io/taffish/bwa:0.7.19-r1 -f docker/Dockerfile .
-docker build --platform linux/amd64 -t ghcr.io/taffish/bwa:0.7.19-r1-amd64-test -f docker/Dockerfile .
-docker run --rm ghcr.io/taffish/bwa:0.7.19-r1 bwa
-docker run --rm ghcr.io/taffish/bwa:0.7.19-r1 bwa mem
-```
+### Packaging and third-party terms
 
 The repository wrapper files are licensed under Apache-2.0. Upstream BWA is
 distributed under the GPL-3.0 license, and third-party runtime components are
 distributed under their own upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.

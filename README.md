@@ -8,6 +8,15 @@ BWA maps DNA sequencing reads to a reference genome and reports the alignments i
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**BWA 0.7.19** supplies the `bwa` aligner and two Perl scripts. Put the program name after the TAFFISH launcher.
+
+- `bwa` handles reference indexing and alignment through subcommands such as `index`, `mem` and `aln`.
+- `qualfa2fq.pl` combines sequence and quality data into FASTQ. `xa2multi.pl` expands alternative hits in SAM files.
+
+The image omits bwakit and its ALT processing tools.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.

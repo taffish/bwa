@@ -2,9 +2,14 @@
 
 BWA maps DNA sequencing reads to a reference genome and reports the alignments in SAM format.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+BWA is developed by the [BWA project](http://bio-bwa.sourceforge.net/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bwa` · `0.7.19-r1` · [Upstream](http://bio-bwa.sourceforge.net/) · [TAFFISH Hub](https://taffish.github.io/en/apps/bwa/0.7.19-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bwa` · `0.7.19-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bwa/0.7.19-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bwa) and [GHCR](https://github.com/taffish/bwa/pkgs/container/bwa).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
